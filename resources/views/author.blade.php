@@ -60,7 +60,7 @@
     </style>
 </head>
 <body>
-    <h1>✨ Daftar Penulis Indonesia✨ </h1>
+    <h1>✨ Daftar Penulis Indonesia ✨</h1>
 
     <table>
         <thead>
@@ -72,22 +72,12 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($author as $a)
+            @foreach ($authors as $a)
             <tr>
-                <td>{{ $a['id'] }}</td>
-                <td>
-                    <img src="
-                        @switch($a['id'])
-                            @case(1) https://i.pinimg.com/736x/b5/94/39/b594390b04699071cc7382db1023e6aa.jpg @break
-                            @case(2) https://i.pinimg.com/1200x/c3/05/9d/c3059d87f13ae9ede10c21f33987b453.jpg @break
-                            @case(3) https://i.pinimg.com/736x/a2/65/03/a2650310931ef4b225462c495014a30e.jpg @break
-                            @case(4) https://cdn1-production-images-kly.akamaized.net/goNtHZidPFOZYnwgoXTZuw-MEFk=/1200x1200/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/1702088/original/085650600_1504695394-ahmad_fuadi.jpeg @break
-                            @case(5) https://tse1.mm.bing.net/th/id/OIP.6WbJ7eETysMNekvI9DOkJgAAAA?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3 @break
-                        @endswitch
-                    " alt="{{ $a['name'] }}">
-                </td>
-                <td><strong>{{ $a['name'] }}</strong></td>
-                <td>{{ $a['bio'] }}</td>
+                <td>{{ $a->id }}</td>
+                <td><img src="{{ $a->photo }}" alt="{{ $a->name }}"></td>
+                <td><strong>{{ $a->name }}</strong></td>
+                <td>{{ $a->bio }}</td>
             </tr>
             @endforeach
         </tbody>

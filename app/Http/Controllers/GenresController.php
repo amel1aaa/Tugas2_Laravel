@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Genre;
 
 class GenresController extends Controller
 {
     public function index(){
-       $data = new Genres (); // membuat object 
-       $genres = $data->getGenres(); // mengakses method getGenres
+       $genres = Genre::all();
 
-        return view(['genres' => $genres]); //mengirim data genres ke view
+        return view('genres', compact('genres')); 
     }
 }
